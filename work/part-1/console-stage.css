@@ -16,9 +16,9 @@
   justify-content: center;
   pointer-events: auto;
   background:
-    radial-gradient(58% 54% at 18% 18%, rgba(214, 152, 72, 0.11), transparent 68%),
-    radial-gradient(55% 55% at 84% 82%, rgba(112, 206, 192, 0.08), transparent 68%),
-    #060708;
+    radial-gradient(58% 54% at 12% 12%, rgba(214, 152, 72, 0.11), transparent 62%),
+    radial-gradient(55% 55% at 88% 88%, rgba(112, 206, 192, 0.08), transparent 62%),
+    #020203;
   color: var(--paper, #d8d2c7);
   font-family: var(--sans);
   user-select: none;
@@ -63,6 +63,7 @@
   z-index: 6;
   width: min(560px, 72vw, 72vh);
   aspect-ratio: 1 / 1;
+  mix-blend-mode: lighten;
   animation: t1Float 6.2s ease-in-out infinite;
   will-change: transform;
 }
@@ -86,8 +87,8 @@
   height: 100%;
   object-fit: contain;
   display: block;
-  mix-blend-mode: lighten;
-  filter: drop-shadow(0 28px 50px rgba(0, 0, 0, 0.82));
+  -webkit-mask-image: radial-gradient(ellipse 46% 46% at 50% 50%, #000 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse 46% 46% at 50% 50%, #000 72%, transparent 100%);
   pointer-events: none;
 }
 
