@@ -100,7 +100,7 @@ function handoffDisc(card,cover,fluid){
   card.classList.remove("reset-disc");
 }
 // 只填写可公开的信息。endpoint 接收 JSON，成功送达后返回 {"ok":true}。
-const portfolioContact={wechatImage:"work/wechat-qr.png",email:"752663818@qq.com",endpoint:"https://formspree.io/f/xyejnyzr"};
+const portfolioContact={wechatImage:"work/wechat-qr.svg",email:"752663818@qq.com",endpoint:"https://formspree.io/f/xyejnyzr"};
 function bindPortfolioContact(root){
   const {wechatImage,email,endpoint}=portfolioContact;
   const panel=root.querySelector(".contact-panel");
