@@ -100,7 +100,7 @@ function handoffDisc(card,cover,fluid){
   card.classList.remove("reset-disc");
 }
 // 只填写可公开的信息。endpoint 接收 JSON，成功送达后返回 {"ok":true}。
-const portfolioContact={wechatImage:"",email:"752663818@qq.com",endpoint:""};
+const portfolioContact={wechatImage:"",email:"752663818@qq.com",endpoint:"https://formspree.io/f/xyejnyzr"};
 function bindPortfolioContact(root){
   const {wechatImage,email,endpoint}=portfolioContact;
   const panel=root.querySelector(".contact-panel");
@@ -150,7 +150,7 @@ function bindPortfolioContact(root){
     send.disabled=true;
     status.textContent="正在发送…";
     try{
-      const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data),signal:AbortSignal.timeout(15000)});
+      const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data),signal:AbortSignal.timeout(15000)});
       if(!response.ok||(await response.json()).ok!==true)throw Error();
       form.reset();message.oninput();
       status.textContent="留言已发送，谢谢你的来信。";
