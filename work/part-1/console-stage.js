@@ -1,4 +1,4 @@
-// Track 01: Centered Floating Retro Console + Screen-Integrated Intro + Spinning Vinyl + Louver Pop-out
+// Track 01: Typewriter Terminal -> Shrink Into Floating Retro Console -> Spinning Vinyl + Louver Pop-out
 function mountRetroConsole(container, work) {
   const products = work.media.map(item => ({
     ...item,
@@ -28,7 +28,7 @@ function mountRetroConsole(container, work) {
   ).join("");
 
   const stage = document.createElement("div");
-  stage.className = "t1-stage is-reading";
+  stage.className = "t1-stage";
   stage.innerHTML = `
     <div class="t1-cosmos" aria-hidden="true">
       <svg class="t1-orbit-svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
@@ -45,18 +45,27 @@ function mountRetroConsole(container, work) {
       ${starsHtml}
     </div>
 
+    <div class="t1-terminal-wrap">
+      <section class="t1-terminal">
+        <div class="t1-term-line t1-term-kicker">&gt; CAREER ARCHIVE / 01 · 2015–2021</div>
+        <h2 class="t1-term-line">&gt; 职业生涯的起点</h2>
+        <p class="t1-term-line">从快消到地产，六年的商业设计实践。<br>早期为康师傅、红牛、果倍爽等快消品牌设计促销海报与卖场陈列物料；后来转向房地产广告，为保利、合景、新鸿基、中海等项目设计主视觉与延展物料。</p>
+        <ul class="t1-term-list t1-term-line">
+          <li>&gt; 快消促销物料<span>媒体丢失 Media not found.</span></li>
+          <li>&gt; 房地产广告<span>媒体丢失 Media not found.</span></li>
+          <li class="is-ready">&gt; 包装设计<span>已读取 · ${products.length} 件</span></li>
+        </ul>
+        <p class="t1-term-line">&gt; ARCHIVE NOTE_<br>由于年代久远，部分早期源文件已遗失。这里选录了这一阶段及白鹿青崖时期的部分日用品包装设计。</p>
+        <div class="t1-term-line"><button type="button" class="t1-term-btn">&gt; [ 查看作品节选 ]</button></div>
+      </section>
+    </div>
+
     <div class="t1-console-wrap">
       <img class="t1-console-img" src="work/part-1/retro-console.webp" alt="复古悬浮展示主机" draggable="false"/>
       <div class="t1-vinyl-spin" aria-hidden="true"><div class="t1-vinyl-disc"></div></div>
-      <div class="t1-crt-screen">
+      <div class="t1-crt-screen" aria-hidden="true">
         <div class="t1-crt-glow"></div>
         <div class="t1-louvers">${louversHtml}</div>
-        <div class="t1-screen-intro">
-          <div class="t1-screen-kicker">01 · 2015–2021</div>
-          <div class="t1-screen-title">职业生涯的起点</div>
-          <div class="t1-screen-note">包装设计 · 已收录 ${products.length} 件节选</div>
-          <button type="button" class="t1-screen-start">开启展台 →</button>
-        </div>
       </div>
       <button type="button" class="t1-joystick-btn" aria-label="拨动摇杆弹出包装作品">
         <span class="t1-joystick-pulse"></span>
@@ -75,6 +84,12 @@ function mountRetroConsole(container, work) {
 
   container.append(stage);
 
+  // Staggered line-by-line typewriter reveal
+  const termLines = [...stage.querySelectorAll(".t1-term-line")];
+  termLines.forEach((el, i) => {
+    setTimeout(() => el.classList.add("is-shown"), 120 + i * 210);
+  });
+
   const consoleWrap = stage.querySelector(".t1-console-wrap");
   const crtScreen = stage.querySelector(".t1-crt-screen");
   const popLayer = stage.querySelector(".t1-pop-layer");
@@ -85,7 +100,6 @@ function mountRetroConsole(container, work) {
   let cursor = 0;
   let openTimer = 0;
 
-  // Organic floating landing positions around the centered console (left & right arcs)
   const slots = [
     { tx: "-32vw", ty: "-14vh", rot: "-8deg" },
     { tx: "32vw", ty: "-12vh", rot: "7deg" },
@@ -103,8 +117,6 @@ function mountRetroConsole(container, work) {
   }
 
   function dispenseBatch() {
-    stage.classList.remove("is-reading");
-
     consoleWrap.classList.remove("is-kicking");
     void consoleWrap.offsetWidth;
     consoleWrap.classList.add("is-kicking");
@@ -131,7 +143,15 @@ function mountRetroConsole(container, work) {
     });
   }
 
-  stage.querySelector(".t1-screen-start").onclick = dispenseBatch;
+  // Click [ 查看作品节选 ] -> shrink terminal text smoothly into the mini computer screen, then activate!
+  stage.querySelector(".t1-term-btn").onclick = () => {
+    stage.classList.add("is-shrinking");
+    setTimeout(() => {
+      stage.classList.add("is-active");
+      setTimeout(dispenseBatch, 420);
+    }, 180);
+  };
+
   stage.querySelector(".t1-joystick-btn").onclick = dispenseBatch;
   stage.querySelector("[data-t1-pull]").onclick = dispenseBatch;
   stage.querySelector("[data-t1-all]").onclick = () => {
