@@ -183,7 +183,7 @@ function renderPersonalArchive(root,person,tracks){
       <h1>刘刘</h1><h2>创意设计高级工程师 <span>·　杭州</span></h2>
       <p class="bio-education">${person.education}</p>
       <p class="bio-statement">保持对新技术的好奇，并善于将新工具转化为实际的创作能力。</p>
-      <p>从平面与包装设计起步，十年间持续拓展至品牌 IP、三维视觉与动态影像。近年也将 AI 融入日常创作，探索更具表现力的当代视觉语言。</p>
+      <p>十余年视觉设计经历，从平面、包装和品牌 IP 起步，一路拓展到三维、动态影像、AI 视觉与网页设计。</p>
       </div>
       <aside class="contact-panel">
         <h3>联系方式</h3>
