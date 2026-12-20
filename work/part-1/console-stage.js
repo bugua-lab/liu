@@ -1,4 +1,4 @@
-// Track 01: Floating Darkroom Retro Console with Spinning Vinyl, Frosted Louver Screen & Pop-out Packaging
+// Track 01: Centered Floating Retro Console + Screen-Integrated Intro + Spinning Vinyl + Louver Pop-out
 function mountRetroConsole(container, work) {
   const products = work.media.map(item => ({
     ...item,
@@ -16,7 +16,6 @@ function mountRetroConsole(container, work) {
     </svg>`;
   }
 
-  // Generate subtle background stars
   const starsHtml = Array.from({ length: 42 }, (_, i) => {
     const x = ((i * 73 + 17) % 96) + 2;
     const y = ((i * 41 + 11) % 92) + 4;
@@ -46,46 +45,29 @@ function mountRetroConsole(container, work) {
       ${starsHtml}
     </div>
 
-    <div class="t1-intro-overlay">
-      <section class="t1-intro-card">
-        <div class="t1-intro-kicker">TRACK 01 // 2015–2021</div>
-        <h2>职业生涯的起点</h2>
-        <p>从快消到地产，六年的商业设计实践。早期为康师傅、红牛、果倍爽等快消品牌设计促销物料，后转向房地产广告，为保利、合景、新鸿基、中海等项目设计主视觉与延展物料。</p>
-        <ul class="t1-intro-list">
-          <li>快消促销物料<span>早期源文件已遗失</span></li>
-          <li>房地产广告<span>早期源文件已遗失</span></li>
-          <li class="is-ready">包装设计<span>已收录 · ${products.length} 件节选</span></li>
-        </ul>
-        <p>这里选录了这一阶段及白鹿青崖时期的部分日用品包装设计。</p>
-        <button type="button" class="t1-enter-btn">进入包装展台 →</button>
-      </section>
+    <div class="t1-console-wrap">
+      <img class="t1-console-img" src="work/part-1/retro-console.webp" alt="复古悬浮展示主机" draggable="false"/>
+      <div class="t1-vinyl-spin" aria-hidden="true"><div class="t1-vinyl-disc"></div></div>
+      <div class="t1-crt-screen">
+        <div class="t1-crt-glow"></div>
+        <div class="t1-louvers">${louversHtml}</div>
+        <div class="t1-screen-intro">
+          <div class="t1-screen-kicker">01 · 2015–2021</div>
+          <div class="t1-screen-title">职业生涯的起点</div>
+          <div class="t1-screen-note">包装设计 · 已收录 ${products.length} 件节选</div>
+          <button type="button" class="t1-screen-start">开启展台 →</button>
+        </div>
+      </div>
+      <button type="button" class="t1-joystick-btn" aria-label="拨动摇杆弹出包装作品">
+        <span class="t1-joystick-pulse"></span>
+      </button>
     </div>
 
-    <div class="t1-workspace">
-      <div class="t1-console-wrap">
-        <img class="t1-console-img" src="work/part-1/retro-console.webp" alt="复古悬浮展示主机" draggable="false"/>
-        <div class="t1-vinyl-spin" aria-hidden="true"><div class="t1-vinyl-disc"></div></div>
-        <div class="t1-crt-screen" aria-hidden="true">
-          <div class="t1-crt-glow"></div>
-          <div class="t1-louvers">${louversHtml}</div>
-        </div>
-        <button type="button" class="t1-joystick-btn" aria-label="拨动摇杆弹出包装作品">
-          <span class="t1-joystick-pulse"></span>
-          <span class="t1-joystick-tip">点击摇杆 · 弹出包装</span>
-        </button>
-      </div>
+    <div class="t1-pop-layer"></div>
 
-      <div class="t1-tray">
-        <div class="t1-tray-head">
-          <span class="t1-tray-title">PACKAGING DESIGN</span>
-          <span class="t1-tray-status">点击左侧摇杆，百叶开启弹出作品</span>
-        </div>
-        <div class="t1-pop-grid"></div>
-        <div class="t1-tray-actions">
-          <button type="button" class="t1-action-btn is-primary" data-t1-pull>摇一次 · 换一批</button>
-          <button type="button" class="t1-action-btn" data-t1-all>查看全部包装 (${products.length}) ↗</button>
-        </div>
-      </div>
+    <div class="t1-bottom-bar">
+      <button type="button" class="t1-pill-btn is-primary" data-t1-pull>摇动摇杆 · 弹出包装</button>
+      <button type="button" class="t1-pill-btn" data-t1-all>全部包装 (${products.length}) ↗</button>
     </div>
 
     <dialog class="pack-preview"><button type="button" aria-label="关闭预览">×</button></dialog>
@@ -95,14 +77,21 @@ function mountRetroConsole(container, work) {
 
   const consoleWrap = stage.querySelector(".t1-console-wrap");
   const crtScreen = stage.querySelector(".t1-crt-screen");
-  const popGrid = stage.querySelector(".t1-pop-grid");
-  const statusEl = stage.querySelector(".t1-tray-status");
+  const popLayer = stage.querySelector(".t1-pop-layer");
   const preview = stage.querySelector(".pack-preview");
   preview.onclick = () => preview.close();
   preview.onkeydown = e => e.stopPropagation();
 
   let cursor = 0;
   let openTimer = 0;
+
+  // Organic floating landing positions around the centered console (left & right arcs)
+  const slots = [
+    { tx: "-32vw", ty: "-14vh", rot: "-8deg" },
+    { tx: "32vw", ty: "-12vh", rot: "7deg" },
+    { tx: "-28vw", ty: "16vh", rot: "6deg" },
+    { tx: "29vw", ty: "15vh", rot: "-6deg" }
+  ];
 
   function openLightbox(item) {
     const img = new Image();
@@ -114,43 +103,35 @@ function mountRetroConsole(container, work) {
   }
 
   function dispenseBatch() {
-    // 1. Tactile kick on console
+    stage.classList.remove("is-reading");
+
     consoleWrap.classList.remove("is-kicking");
     void consoleWrap.offsetWidth;
     consoleWrap.classList.add("is-kicking");
 
-    // 2. Sweep open CRT frosted louvers with warm amber glow
     clearTimeout(openTimer);
     crtScreen.classList.add("is-open");
-    openTimer = setTimeout(() => crtScreen.classList.remove("is-open"), 1150);
+    openTimer = setTimeout(() => crtScreen.classList.remove("is-open"), 1200);
 
-    // 3. Pick next 3 distinct packaging items
     const batch = [];
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 4; i++) {
       batch.push(products[(cursor + i) % products.length]);
     }
-    cursor = (cursor + 3) % products.length;
+    cursor = (cursor + 4) % products.length;
 
-    popGrid.innerHTML = batch.map((item, idx) => `
-      <button type="button" class="t1-pop-item" style="--idx:${idx}" aria-label="放大查看 ${item.title}">
+    popLayer.innerHTML = batch.map((item, idx) => {
+      const s = slots[idx];
+      return `<button type="button" class="t1-pop-piece" style="--idx:${idx};--tx:${s.tx};--ty:${s.ty};--rot:${s.rot}" aria-label="放大查看 ${item.title}">
         ${cut(item)}
-        <span class="t1-pop-label">${item.title}</span>
-      </button>
-    `).join("");
+      </button>`;
+    }).join("");
 
-    popGrid.querySelectorAll(".t1-pop-item").forEach((btn, idx) => {
+    popLayer.querySelectorAll(".t1-pop-piece").forEach((btn, idx) => {
       btn.onclick = () => openLightbox(batch[idx]);
     });
-
-    statusEl.textContent = `已弹出 3 件 · 点击任意包装可查看大图`;
   }
 
-  // Enter from intro card -> smoothly reveal console and dispense initial batch
-  stage.querySelector(".t1-enter-btn").onclick = () => {
-    stage.classList.remove("is-reading");
-    setTimeout(dispenseBatch, 260);
-  };
-
+  stage.querySelector(".t1-screen-start").onclick = dispenseBatch;
   stage.querySelector(".t1-joystick-btn").onclick = dispenseBatch;
   stage.querySelector("[data-t1-pull]").onclick = dispenseBatch;
   stage.querySelector("[data-t1-all]").onclick = () => {
