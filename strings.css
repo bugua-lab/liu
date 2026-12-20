@@ -1,4 +1,4 @@
-﻿.is-scatter-stage.is-strings :is(#part-two-orbit,#vinyl-stage-dock,.stage-ambient-wash,#chapter-aurora,#tape-ribbon-canvas,#museum-center-poem){display:none!important}
+.is-scatter-stage.is-strings :is(#part-two-orbit,#vinyl-stage-dock,.stage-ambient-wash,#chapter-aurora,#tape-ribbon-canvas,#museum-center-poem){display:none!important}
 .is-strings #vinyl-scatter-layer{background:#050508;overflow:hidden}
 .strings{
   position:absolute;inset:62px 0 0;overflow:hidden;isolation:isolate;
@@ -88,5 +88,5 @@
   border-radius:0;padding:4px 2px 5px;font:400 12.5px/1 var(--sans);
   color:rgba(240,236,252,.82);transition:color .2s, border-color .2s;
 }
-.strings .back:hover{color:#e6e1d7;border-bottom-color:rgba(220,206,255,.85)}
+.strings .back:hover{color:#d8d2c7;border-bottom-color:rgba(220,206,255,.85)}
 @media(max-height:540px){.strings .score{bottom:2%}.strings .score i{display:none}}
