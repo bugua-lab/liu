@@ -174,16 +174,16 @@ function renderPersonalArchive(root,person,tracks){
   }
   const tools=[
     ["品牌与平面","主视觉、包装、画册、IP 延展","Photoshop / Illustrator"],
-    ["三维设计","建模、材质、灯光与渲染","Cinema 4D / Blender"],
-    ["动态影像","视频剪辑、动效合成、AI 影像","After Effects / 剪映 / 即梦 / 可灵"],
-    ["网页视觉","页面模块、站内视频与动效","Figma / After Effects"]
+    ["三维设计","建模、材质、灯光与渲染","Blender"],
+    ["动态影像","视频剪辑、动效合成、AI 影像","After Effects / Premiere Pro / 剪映 / 即梦 / 可灵"],
+    ["网页视觉","页面模块、站内视频与动效","Figma / MasterGo / After Effects"]
   ];
   root.innerHTML=`<article class="personal">
     <header><div><div class="bio-label">个人档案　/　2015 — 至今</div>
       <h1>刘刘</h1><h2>创意设计高级工程师 <span>·　杭州</span></h2>
       <p class="bio-education">${person.education}</p>
       <p class="bio-statement">保持对新技术的好奇，并善于将新工具转化为实际的创作能力。</p>
-      <p>从平面设计起步，十多年来，我做过品牌主视觉、包装、三维动画和网页动效。现在，我也用 AI 尝试不同的画面和镜头，再通过剪辑与合成完成短片。</p>
+      <p>从平面与包装设计起步，十年间持续拓展至品牌 IP、三维视觉与动态影像。近年结合 AI 生成与后期剪辑，探索更具表现力的商业视觉与短片叙事。</p>
       </div>
       <aside class="contact-panel">
         <h3>联系方式</h3>
