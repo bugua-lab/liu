@@ -99,7 +99,7 @@ div.index-entry i{font-size:11px;color:#939898}
 .personal .contact-panel button{min-height:36px;white-space:nowrap}
 .personal .contact-panel button:disabled{opacity:.5;cursor:default}
 .personal .contact-address{user-select:all;overflow-wrap:anywhere;margin-right:18px}
-.personal .contact-panel img{display:block;background:white;padding:10px;user-select:auto;pointer-events:auto}
+.personal .contact-panel img{display:block;background:transparent;padding:0;border-radius:6px;user-select:auto;pointer-events:auto}
 @media(max-width:680px){
  .personal .bio-index{font-size:12px}
  .personal .contact-panel :is(input,textarea){font-size:16px}
