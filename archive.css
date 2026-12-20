@@ -99,7 +99,10 @@ div.index-entry i{font-size:11px;color:#939898}
 .personal .contact-panel button{min-height:36px;white-space:nowrap}
 .personal .contact-panel button:disabled{opacity:.5;cursor:default}
 .personal .contact-address{user-select:all;overflow-wrap:anywhere;margin-right:18px}
-.personal .contact-panel img{display:block;background:transparent;padding:0;border-radius:6px;user-select:auto;pointer-events:auto}
+.personal .contact-panel img{display:block;background:transparent;padding:0;border-radius:6px;user-select:auto;pointer-events:auto;flex-shrink:0}
+.personal .contact-panel [data-pane="wechat"]:not([hidden]){display:flex;align-items:center;gap:16px}
+.personal .contact-panel [data-pane="wechat"] p{margin:0;line-height:1.7;color:#c9c3b8;font-size:13px}
+.personal .contact-panel [data-pane="wechat"] p strong{display:block;color:var(--paper);font-size:14px;font-weight:500;margin-bottom:4px;user-select:all}
 @media(max-width:680px){
  .personal .bio-index{font-size:12px}
  .personal .contact-panel :is(input,textarea){font-size:16px}

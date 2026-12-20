@@ -111,7 +111,7 @@ function bindPortfolioContact(root){
   const qr=panel.querySelector("img");
   const address=panel.querySelector(".contact-address");
   if(wechatImage){
-    qr.onload=()=>{qr.hidden=false;qr.nextElementSibling.textContent="微信号：LJX752 · 用微信扫一扫，或保存图片后在微信中识别。"};
+    qr.onload=()=>{qr.hidden=false;qr.nextElementSibling.innerHTML="<strong>微信号：LJX752</strong>用微信扫一扫，或保存图片后在微信中识别。"};
     qr.onerror=()=>{qr.hidden=true;qr.nextElementSibling.textContent="二维码加载失败，请稍后再试。"};
     qr.src=wechatImage;
   }
