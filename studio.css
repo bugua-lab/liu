@@ -1,0 +1,98 @@
+/* Cabinet bounds (511,108) to (1158,716) on 1672 x 941. */
+.is-packaging .pack-arcade{inset:0;background:#000}
+.pack-arcade .pack-console{
+ --cabinet:url("work/part-1/星轨档案-暖白街机背景.png");
+ --w:min(71cqh,88cqw);
+ width:var(--w);height:calc(var(--w)*.93972);
+ left:50%;top:calc(47% - var(--w)*.47);
+}
+.pack-arcade.has-packs .pack-console{--w:min(54cqh,78cqw);top:calc(39% - var(--w)*.47);transition-duration:.68s}
+.pack-arcade.is-reading .pack-console{
+ width:min(138cqw,1600px);height:min(252cqh,2220px);
+ top:calc(51% - min(66.78cqh,588.3px));left:50%;
+}
+.pack-arcade .pack-console:before{display:none}
+.pack-arcade .pack-shell{
+ clip-path:none;transition:opacity .72s .23s;
+ --room-sides:linear-gradient(90deg,transparent,#0002 5%,#000b 15%,#000 25% 75%,#000b 85%,#0002 95%,transparent);
+}
+/* Keep the fade at the viewport edges when the room extends beyond the screen. */
+.pack-arcade:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ transition:opacity .8s ease;
+ background:linear-gradient(90deg,#000,transparent 17% 83%,#000),
+            linear-gradient(#000,transparent 12% 82%,#000);
+}
+.pack-arcade.is-reading:after{opacity:0}
+.pack-arcade .pack-results{z-index:1}
+@media(max-aspect-ratio:1/1){
+ .pack-arcade:after{background:linear-gradient(90deg,#000,transparent 9% 91%,#000),
+                              linear-gradient(#000,transparent 12% 82%,#000)}
+}
+.pack-arcade .pack-shell:before{
+ inset:-17.763% auto auto -78.98%;width:258.423%;height:154.77%;filter:none;
+ mask-image:var(--room-sides),linear-gradient(transparent,#0005 6%,#000 19% 78%,#0009 89%,transparent);
+ mask-composite:intersect;
+}
+.pack-arcade .pack-shell canvas{opacity:.23}
+.pack-arcade .pack-shell:after{opacity:.26}
+.pack-arcade:not(.is-reading) .pack-console:after{inset:14% 22.6% 49% 22.7%}
+.pack-arcade .pack-console:after{
+ inset:8.4% 13.1% 55.5% 13.4%;border-radius:12% / 18%;
+ opacity:1;
+ box-shadow:inset 0 0 5px 2px #000, inset 0 0 19px 3px #000b;
+ background:repeating-linear-gradient(#0000 0 2px,#0002 2px 3px),
+ linear-gradient(90deg,#72c5be12 1px,transparent 1px) 50% 50% / 5% 100%,
+ linear-gradient(#72c5be12 1px,transparent 1px) 50% 50% / 100% 8.33%,
+ radial-gradient(ellipse at center,#0a2227,#061419 67%,#020809);
+}
+.pack-arcade.is-reading .pack-console:after{
+ box-shadow:inset 0 0 min(4cqw,6cqh) min(1.5cqw,2cqh) #000,
+            inset 0 0 min(12cqw,16cqh) min(3cqw,4cqh) #000e;
+}
+@media(prefers-reduced-motion:no-preference){
+ .pack-arcade .pack-console:after{transition:box-shadow 1.35s cubic-bezier(.65,0,.2,1)}
+}
+.pack-arcade .archive-terminal,.pack-arcade .pack-marquee{
+ inset:13% 18% 60%;color:#d3dcd8;scrollbar-width:none;text-shadow:0 0 6px #91dae330;
+}
+.pack-arcade .pack-marquee{font-size:clamp(10px,min(1.68cqh,2.7cqw),16px);line-height:1.65}
+
+.pack-arcade:not(.is-reading) :is(.archive-terminal,.pack-marquee){
+ inset:18% 26% 53%;color:#efffca;text-shadow:0 0 7px #bcff4055;
+}
+.pack-arcade:not(.is-reading) .pack-console:after{
+ background:repeating-linear-gradient(transparent 0 2px,#0003 2px 3px),radial-gradient(#40204666,transparent);
+}
+.pack-arcade .pack-reels{inset:58.6% 30.7% 28.4% 25.5%;gap:5%;background:none}
+.pack-arcade .pack-reel{background:transparent}
+.pack-arcade .pack-panel button{left:9%;top:66%;width:11%;height:7%;background:none}
+.pack-arcade .pack-outlet{inset:81% 20% 7%}
+.pack-arcade .pack-lever{left:75.3%;top:54%;width:14%;height:16%}
+.pack-arcade .pack-lever:before{display:none}
+.pack-arcade .pack-arm{
+ left:39%;width:22%;top:37%;bottom:10%;border-radius:6px;
+ background:linear-gradient(90deg,#628400,#aed10d,#4b6400);
+}
+.pack-arcade .pack-arm:after{
+ width:330%;transform:translate(-50%,-50%);
+ background:radial-gradient(circle at 29% 24%,#ffffbd,#c1e718 19%,#9ec400 45%,#749300 76%,#cfea45);
+}
+.pack-lever:is(:hover,:focus-visible) .pack-arm{filter:drop-shadow(0 0 7px #d9ff49)}
+.pack-arcade .pack-lever.is-pulling:before,
+.pack-arcade .pack-lever:has(.pack-arm[style*="translate"]):before{
+ display:block;inset:2% 12% 13%;width:auto;height:auto;border-radius:48% 48% 24% 24%;
+ background:linear-gradient(#392138,#54364e);filter:blur(2px);
+}
+.pack-arcade .pack-signal i:before{background-size:258.423cqw 154.77cqh;background-position:var(--slice-pos);filter:brightness(1.3)}
+@media(max-width:680px){
+ .pack-arcade.is-reading .pack-console{height:265cqh;top:-16cqh}
+ .pack-arcade .archive-terminal{font-size:clamp(11px,3.2vw,14px);line-height:1.55}
+ .pack-arcade .pack-marquee{line-height:1.4;letter-spacing:0}
+}
+@media(prefers-reduced-motion:reduce){.pack-arcade .pack-shell,.pack-arcade .pack-console{transition:none}}
+.pack-arcade .pack-shell:after{display:none}
+.pack-arcade .pack-piece{filter:drop-shadow(0 5px 4px #080401aa)}
+
+.pack-arcade .pack-panel button:focus:not(:focus-visible){outline:0}
+@media(max-width:600px){.modal-backdrop[data-chapter="01"] #scatter-year-tag{display:none!important}}
