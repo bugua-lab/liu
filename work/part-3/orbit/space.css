@@ -20,7 +20,7 @@
 .film-space .tile :is(img,video){border-radius:inherit}
 .film-space .tile img{background:#141717}
 .film-space .tile.hot{z-index:9999!important;outline:1px solid #b57a4cad;outline-offset:4px}
-.film-space .tile.hot:after{content:attr(data-time);position:absolute;bottom:5px;right:5px;color:white;background:#000b;padding:2px 5px;font-size:10px}
+.film-space .tile.hot:after{content:attr(data-time);position:absolute;bottom:5px;right:5px;color:#e6e1d7;background:#000b;padding:2px 5px;font-size:10px}
 .film-space .tile.signal:before{content:"";position:absolute;z-index:1;inset:43% -4% auto;height:2px;background:repeating-linear-gradient(90deg,#b24d65 0 7px,#b57a4c 7px 10px,transparent 10px 15px);opacity:.78}
 .film-space .tools{display:flex;align-items:center;gap:14px;position:absolute;top:15px;color:var(--film-text);font-size:11px}
 .film-space .tools{right:4%;background:#030404bf;padding:0 6px;gap:4px}
@@ -43,7 +43,7 @@
  .film-space .series-row .tile{width:100%}
 }
 .film-space:has(.flat) .reticle{display:none}
-.film-space dialog{position:fixed;margin:0;padding:0;border:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:black;color:white}
+.film-space dialog{position:fixed;margin:0;padding:0;border:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:black;color:#e6e1d7}
 .film-space dialog::backdrop{background:#000}
 /* Native dialogs sit above the page's custom cursor. */
 html.has-pixel-cursor .film-space dialog[open],
@@ -51,7 +51,7 @@ html.has-pixel-cursor .film-space dialog[open] video{cursor:auto!important}
 html.has-pixel-cursor .film-space dialog[open] :is(button,a){cursor:pointer!important}
 .film-space dialog video{width:100%;height:100%;display:block;object-fit:contain}
 .film-space dialog .close{position:absolute;right:3%;top:5%;background:#161818bd;border:1px solid #fff4;border-radius:50%;font-size:23px;width:44px;height:44px}
-.film-space dialog a{position:absolute;top:40%;left:50%;transform:translateX(-50%);color:white}
+.film-space dialog a{position:absolute;top:40%;left:50%;transform:translateX(-50%);color:#e6e1d7}
 @media(max-width:680px){
  .film-space{inset:95px 0 0}
  .film-space .tools,.film-space output{font-size:10px}
