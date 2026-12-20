@@ -7117,10 +7117,8 @@
     }
   </style>
   <link rel="stylesheet" href="studio.css">
-  <link rel="stylesheet" href="work/part-1/console-stage.css">
   <link rel='stylesheet' href='archive.css'>
   <script src='archive.js'></script>
-  <script src="work/part-1/console-stage.js"></script>
 </head>
 <body>
   <div class="noise"></div>
@@ -10726,11 +10724,7 @@
         return;
       }
       if (packaging) {
-        if (typeof mountRetroConsole === "function") {
-          mountRetroConsole(vinylScatterLayer, packaging);
-        } else {
-          buildPackagingSlot(packaging);
-        }
+        buildPackagingSlot(packaging);
         return;
       }
       // Per-slide focal framing: pos = object-position (aligns subject into the TV screen), zoom = punch-in scale
